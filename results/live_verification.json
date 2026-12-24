@@ -1,0 +1,109 @@
+{
+  "batches": [
+    {
+      "batch_id": "a2bb5637ec064b0a89db6c590a44d3f1",
+      "mode": "backfill",
+      "started_at": "2026-12-24T18:24:44.181Z",
+      "received": 2995,
+      "standardized": 2994,
+      "rejected": 1,
+      "new_versions": 2994,
+      "warehouse_seconds": 0.6887,
+      "pages": [
+        {
+          "params": {
+            "endtime": "2025-01-07T23:59:59.999Z",
+            "includedeleted": "true",
+            "starttime": "2025-01-01T00:00:00.000Z"
+          },
+          "sha256": "6cbbfb3edb40cf2e10d51ca83f072346fca21efae7481f0042975e65905adc2b",
+          "source_count": 2995
+        }
+      ]
+    },
+    {
+      "batch_id": "9ef4bf2d6f35400e95c3e4b58d9fcaae",
+      "mode": "incremental",
+      "started_at": "2026-12-24T18:25:24.594Z",
+      "received": 0,
+      "standardized": 0,
+      "rejected": 0,
+      "new_versions": 0,
+      "warehouse_seconds": 0.3331,
+      "pages": [
+        {
+          "params": {
+            "endtime": "2025-01-07T23:59:59.999Z",
+            "includedeleted": "true",
+            "starttime": "2025-01-01T00:00:00.000Z",
+            "updatedafter": "2026-12-23T18:24:44.181Z"
+          },
+          "sha256": "88ee52761c6f62a9ae165eebf3d403adb3480601e2f9583499fb6b91889ff449",
+          "source_count": 0
+        }
+      ]
+    },
+    {
+      "batch_id": "84e5b6cce55340ada0fd3f13944cf2a4",
+      "mode": "backfill",
+      "started_at": "2026-12-24T18:25:32.438Z",
+      "received": 2995,
+      "standardized": 2994,
+      "rejected": 1,
+      "new_versions": 0,
+      "warehouse_seconds": 0.5067,
+      "pages": [
+        {
+          "params": {
+            "endtime": "2025-01-07T23:59:59.999Z",
+            "includedeleted": "true",
+            "starttime": "2025-01-01T00:00:00.000Z"
+          },
+          "sha256": "6cbbfb3edb40cf2e10d51ca83f072346fca21efae7481f0042975e65905adc2b",
+          "source_count": 2995
+        }
+      ]
+    },
+    {
+      "batch_id": "historical-cutoff-audit",
+      "mode": "historical-cutoff-audit",
+      "started_at": "2026-12-24T18:26:15.486Z",
+      "received": 1065,
+      "standardized": 1064,
+      "rejected": 1,
+      "new_versions": 0,
+      "warehouse_seconds": 0.4082,
+      "pages": [
+        {
+          "params": {
+            "endtime": "2025-01-07T23:59:59.999Z",
+            "includedeleted": "true",
+            "starttime": "2025-01-01T00:00:00.000Z",
+            "updatedafter": "2025-02-01T00:00:00.000Z"
+          },
+          "sha256": "64a0a8b3941cba69b396fed1928207dd31996c0d66a212102306fc3a5de9f7d9",
+          "source_count": 1065
+        }
+      ]
+    }
+  ],
+  "distinct_versions": 2994,
+  "latest_events": 2994,
+  "rejected_deliveries": 3,
+  "quality": {
+    "active": 2897,
+    "deleted": 73,
+    "invalid": 24
+  },
+  "active_earthquakes": 2850,
+  "daily_counts": {
+    "2025-01-01": 433,
+    "2025-01-02": 572,
+    "2025-01-03": 373,
+    "2025-01-04": 344,
+    "2025-01-05": 342,
+    "2025-01-06": 388,
+    "2025-01-07": 398
+  },
+  "db_bytes": 5779456
+}
