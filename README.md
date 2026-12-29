@@ -46,7 +46,7 @@ The historical update-filter audit compared the source's current response for up
 Warehouse apply times in one environment were 0.689 s for initial backfill, 0.333 s for empty sync, 0.507 s for duplicate backfill and 0.408 s for historical update-filter ingestion. These exclude network time and are not a performance benchmark. See [verification evidence](results/live_verification.json) and [cutoff audit](results/cutoff_audit.json).
 
 ## Get started
-Python 3.11 or 3.12 recommended; no cloud account, API token or database service needed.
+Python 3.11 or 3.12 recommended; no cloud account, API token or database service needed. DuckDB and its Python time-zone conversion dependency (`pytz`) are installed by the package.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -90,4 +90,12 @@ One writer per directory. Monitor process exit status and the batch ledger; cron
 - `docs/`: dataset selection, architecture, limitations and portfolio case study
 
 ## Provenance and limitations
-Data: U.S. Geological Survey, [FDSN Catalog API](https://earthquake.usgs.gov/fdsnws/event/1/) and [GeoJSON format](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php). USGS-produced information is generally public domain; acknowledge USGS and respect separately marked third-party material ([policy](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)). Source/network identifiers are retained. This is not a real-time earthquake warning system or seismological study. No code license has been selected pending owner approval. Research, design and code were developed with AI assistance; human local review and publication approval remain pending.
+Data: U.S. Geological Survey, [FDSN Catalog API](https://earthquake.usgs.gov/fdsnws/event/1/) and [GeoJSON format](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php). USGS-produced information is generally public domain; acknowledge USGS and respect separately marked third-party material ([policy](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)). Source/network identifiers are retained in local archives. The repository distributes only aggregate findings and verification metadata, not raw API responses or the DuckDB warehouse. Generated `work/` and `rebuilt/` directories are ignored. This is not a real-time earthquake warning system or seismological study.
+
+## Copyright & usage
+
+Copyright © 2026 Allie Roth. All rights reserved in original material to the extent those rights are held.
+
+This repository is prepared for professional portfolio and technical evaluation purposes. Research, design and implementation were developed with AI assistance. No open-source license is granted. Except as permitted by applicable law, GitHub's Terms of Service, or applicable third-party licenses, reproduction, redistribution, modification and commercial use of the original material require prior written permission.
+
+Third-party software and data remain subject to their respective licenses and terms. Dependencies are installed separately and not distributed with the repository. This notice does not claim exclusive rights in USGS catalog data or AI-generated material.

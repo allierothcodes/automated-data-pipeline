@@ -156,3 +156,22 @@ def test_same_batch_id_different_manifest_fails(tmp_path):
         p.write_text(p.read_text()+" ")
         with pytest.raises(ValueError,match="Batch ID"):store.apply(tmp_path,c,p)
         assert scalar(c,"SELECT count(*) FROM versions")==1
+
+
+def test_cli_report_and_independent_verifier_with_timestamp_ledger(tmp_path):
+    """Exercise Python materialization of the TIMESTAMPTZ batch ledger."""
+    import subprocess
+    import sys
+    run(tmp_path, START, END, get=fake([event()]))
+    report = subprocess.run(
+        [sys.executable, "-m", "quakepipe.cli", "--root", str(tmp_path), "report"],
+        check=True, capture_output=True, text=True,
+    )
+    for name in ("batches", "quality_summary", "daily_activity", "version_conflicts"):
+        assert name in report.stdout
+    verify = Path(__file__).resolve().parents[1] / "scripts" / "verify.py"
+    audit = subprocess.run(
+        [sys.executable, str(verify), "--root", str(tmp_path)],
+        check=True, capture_output=True, text=True,
+    )
+    assert "Independent reconciliation passed" in audit.stdout

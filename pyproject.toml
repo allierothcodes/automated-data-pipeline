@@ -7,7 +7,7 @@ name = "quakepipe"
 version = "0.1.0"
 description = "Revision-aware USGS catalog batch pipeline"
 requires-python = ">=3.11"
-dependencies = ["duckdb==1.4.3"]
+dependencies = ["duckdb==1.4.3", "pytz>=2024.1"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<9"]
